@@ -165,12 +165,9 @@ from src.llm.openai_client import ask_ai_action  # ask_ai is optional now
 def handle_ai_action(action: Dict[str, Any]) -> str:
     """
     Very simple handler for the action dict.
-    Right now it just returns the reply and prints debug info.
+    Right now it just returns the reply.
     """
-    act = action.get("action")
     reply = action.get("reply", "")
-
-    print("[debug] AI action:", act)
 
     # Later we'll plug in real logic for tasks/notes.
     return reply
@@ -180,7 +177,7 @@ def handle_ai_action(action: Dict[str, Any]) -> str:
 # ---------- Main loop ----------
 
 def main() -> None:
-    print("🧠 Personal AI Assistant (type 'quit' to exit')")
+    print("🧠 Personal AI Assistant (type 'quit' to exit)")
     print("Type /help to see available commands.\n")
 
     # Start the conversation with initial system/user messages
@@ -205,7 +202,7 @@ def main() -> None:
             elif user_input == "/clear":
                 messages = build_initial_messages()
                 print("Assistant: Conversation history cleared. Let's start fresh! ✨\n")
-            elif user_input.startswith("/note"):
+            elif user_input.split(" ", 1)[0] == "/note":
                 parts = user_input.split(" ", 1)
                 if len(parts) == 1:
                     print("Assistant: Usage: /note <your note here>\n")
@@ -213,7 +210,7 @@ def main() -> None:
                     add_note(parts[1])
             elif user_input == "/notes":
                 show_notes()
-            elif user_input.startswith("/todo"):
+            elif user_input.split(" ", 1)[0] == "/todo":
                 parts = user_input.split(" ", 1)
                 if len(parts) == 1:
                     print("Assistant: Usage: /todo <task description>\n")
@@ -221,7 +218,7 @@ def main() -> None:
                     add_todo(parts[1])
             elif user_input == "/todos":
                 show_todos()
-            elif user_input.startswith("/done"):
+            elif user_input.split(" ", 1)[0] == "/done":
                 parts = user_input.split(" ", 1)
                 if len(parts) == 1:
                     print("Assistant: Usage: /done <todo number>\n")
